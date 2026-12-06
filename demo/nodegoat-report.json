@@ -1,0 +1,127 @@
+{
+  "root": "./NodeGoat",
+  "filesScanned": 27,
+  "findings": [
+    {
+      "rule": "nosql-injection",
+      "title": "User-controlled value inside a MongoDB $where clause",
+      "severity": "critical",
+      "cwe": "CWE-943",
+      "owasp": "A03:2021 Injection",
+      "file": "app/data/allocations-dao.js",
+      "line": 73,
+      "code": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};",
+      "fix": "Drop $where (it runs JavaScript on the database). Use normal query operators such as { userId: id, stocks: { $gt: n } } with typed values."
+    },
+    {
+      "rule": "nosql-injection",
+      "title": "User-controlled value inside a MongoDB $where clause",
+      "severity": "critical",
+      "cwe": "CWE-943",
+      "owasp": "A03:2021 Injection",
+      "file": "app/data/allocations-dao.js",
+      "line": 78,
+      "code": "$where: `this.userId == ${parsedUserId} && this.stocks > '${threshold}'`",
+      "fix": "Drop $where (it runs JavaScript on the database). Use normal query operators such as { userId: id, stocks: { $gt: n } } with typed values."
+    },
+    {
+      "rule": "code-injection",
+      "title": "User input passed to eval / Function",
+      "severity": "critical",
+      "cwe": "CWE-95",
+      "owasp": "A03:2021 Injection",
+      "file": "app/routes/contributions.js",
+      "line": 32,
+      "code": "const preTax = eval(req.body.preTax);",
+      "fix": "Never evaluate user input as code. Parse numbers with Number() / parseInt() and validate the result."
+    },
+    {
+      "rule": "code-injection",
+      "title": "User input passed to eval / Function",
+      "severity": "critical",
+      "cwe": "CWE-95",
+      "owasp": "A03:2021 Injection",
+      "file": "app/routes/contributions.js",
+      "line": 33,
+      "code": "const afterTax = eval(req.body.afterTax);",
+      "fix": "Never evaluate user input as code. Parse numbers with Number() / parseInt() and validate the result."
+    },
+    {
+      "rule": "code-injection",
+      "title": "User input passed to eval / Function",
+      "severity": "critical",
+      "cwe": "CWE-95",
+      "owasp": "A03:2021 Injection",
+      "file": "app/routes/contributions.js",
+      "line": 34,
+      "code": "const roth = eval(req.body.roth);",
+      "fix": "Never evaluate user input as code. Parse numbers with Number() / parseInt() and validate the result."
+    },
+    {
+      "rule": "ssrf",
+      "title": "Server fetches a URL the user controls (SSRF)",
+      "severity": "high",
+      "cwe": "CWE-918",
+      "owasp": "A10:2021 Server-Side Request Forgery",
+      "file": "app/routes/research.js",
+      "line": 16,
+      "code": "return needle.get(url, (error, newResponse, body) => {",
+      "fix": "Do not let the caller choose the host. Keep a fixed base URL and allow-list the parts the user may supply."
+    },
+    {
+      "rule": "hardcoded-secret",
+      "title": "Secret written directly into the source code",
+      "severity": "high",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "file": "config/env/all.js",
+      "line": 8,
+      "code": "cookieSecret: \"session_cookie_secret_key_here\",",
+      "fix": "Load secrets from environment variables or a secret manager, and rotate any value that was committed."
+    },
+    {
+      "rule": "hardcoded-secret",
+      "title": "Secret written directly into the source code",
+      "severity": "high",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "file": "config/env/development.js",
+      "line": 6,
+      "code": "zapApiKey: \"v9dn0balpqas1pcc281tn5ood1\",",
+      "fix": "Load secrets from environment variables or a secret manager, and rotate any value that was committed."
+    },
+    {
+      "rule": "hardcoded-secret",
+      "title": "Secret written directly into the source code",
+      "severity": "high",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "file": "config/env/test.js",
+      "line": 6,
+      "code": "zapApiKey: \"v9dn0balpqas1pcc281tn5ood1\",",
+      "fix": "Load secrets from environment variables or a secret manager, and rotate any value that was committed."
+    },
+    {
+      "rule": "xss-autoescape-off",
+      "title": "Template auto-escaping switched off",
+      "severity": "high",
+      "cwe": "CWE-79",
+      "owasp": "A03:2021 Injection",
+      "file": "server.js",
+      "line": 137,
+      "code": "autoescape: false",
+      "fix": "Keep auto-escaping on and mark only trusted, pre-sanitised values as safe."
+    },
+    {
+      "rule": "open-redirect",
+      "title": "Redirect target taken from user input",
+      "severity": "medium",
+      "cwe": "CWE-601",
+      "owasp": "A01:2021 Broken Access Control",
+      "file": "app/routes/index.js",
+      "line": 72,
+      "code": "return res.redirect(req.query.url);",
+      "fix": "Redirect only to relative paths or to an allow-list of known destinations."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "codecheck",
+  "version": "1.0.0",
+  "description": "Small zero-dependency static code security scanner for Node.js",
+  "type": "module",
+  "bin": { "codecheck": "src/cli.js" },
+  "scripts": { "test": "node --test test/scan.test.js" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
